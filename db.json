@@ -1,0 +1,94 @@
+{
+  "movieticket": [
+    {
+      "name": "say",
+      "movie": "oppenheimer",
+      "date": "2025-08-14",
+      "time": "4:00 PM",
+      "ticket": "2",
+      "Price": "100",
+      "id": "af53"
+    },
+    {
+      "name": "taun",
+      "movie": "barbie",
+      "date": "2025-08-29",
+      "time": "10:00 AM",
+      "ticket": "3",
+      "Price": "100",
+      "id": "7622"
+    },
+    {
+      "id": "981b",
+      "name": "hao",
+      "movie": "avengers",
+      "date": "2025-08-07",
+      "time": "10:00 AM",
+      "ticket": "4",
+      "Price": "100"
+    },
+    {
+      "id": "dda4",
+      "name": "bakki",
+      "movie": "barbie",
+      "date": "2025-08-01",
+      "time": "10:00 AM",
+      "ticket": "2",
+      "Price": "100"
+    },
+    {
+      "id": "d051",
+      "name": "ss",
+      "movie": "barbie",
+      "date": "2025-08-02",
+      "time": "1:00 PM",
+      "ticket": "3",
+      "Price": "100"
+    },
+    {
+      "id": "54ec",
+      "name": "sam",
+      "movie": "avengers",
+      "date": "2025-08-02",
+      "time": "1:00 PM",
+      "ticket": "3",
+      "Price": "100"
+    },
+    {
+      "id": "2f0b",
+      "name": "sam",
+      "movie": "avengers",
+      "date": "2025-08-08",
+      "time": "1:00 PM",
+      "ticket": "2",
+      "Price": "100"
+    },
+    {
+      "id": "55fb",
+      "name": "bkk",
+      "movie": "avengers",
+      "date": "2025-08-09",
+      "time": "1:00 PM",
+      "ticket": "3",
+      "Price": "100"
+    },
+    {
+      "id": "6ef0",
+      "name": "sam",
+      "movie": "barbie",
+      "date": "2025-08-02",
+      "time": "1:00 PM",
+      "ticket": "1",
+      "Price": "100"
+    },
+    {
+      "id": "80ce",
+      "name": "lol",
+      "movie": "barbie",
+      "date": "2025-08-13",
+      "time": "1:00 PM",
+      "ticket": "1",
+      "Price": "100"
+    }
+  ]
+}

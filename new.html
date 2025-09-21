@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Popup Fix</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+    }
+
+    .movies-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .movies-section h1 {
+  margin-top: 40px; /* heading को navbar से नीचे */
+  margin-bottom: 30px; /* heading और movie-row के बीच gap */
+  text-align: center;
+  color: black;
+}
+
+
+    .movie-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .flydiv {
+      width: 200px;
+      height: 300px;
+      border-radius: 12px;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ✅ Popup Styling */
+    .popup2 {
+      display: none; /* default hidden */
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 15px;
+      width: 500px;
+      max-width: 90%;
+      flex-direction: row;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { 
+      from {opacity:0; transform: translate(-50%,-45%);} 
+      to {opacity:1; transform:translate(-50%,-50%);} 
+    }
+
+    .popup2 img {
+      width: 40%;
+      object-fit: cover;
+    }
+
+    .popup-content2 {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #popupTitle2 { margin: 0 0 10px; font-size: 22px; font-weight: bold; }
+    #popupRating2, #popupDate2 { margin: 5px 0; font-size: 16px; color: #444; }
+
+    .popup-content2 button {
+      margin-top: 15px;
+      padding: 10px;
+      background: #ff5a7d;
+      border: none;
+      color: black;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .popup-close2 {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+<header>
+  <div class="logo"><span>Show</span>Buddy</div>
+
+  <!-- Add id="navMenu" here -->
+  <nav id="navMenu">
+
+    <a href="index.html" class="active" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">Home</a>
+
+
+    <a href="new.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1800">Movies</a>
+
+    <a href="theater.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2100">Theaters</a>
+     
+    <a href="movies.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2400">Releases</a>
+  </nav>
+
+  <div class="actions">
+    <i class="fas fa-search"></i>
+    <button class="login-btn" onclick="showLogin()">Login</button>
+    <!-- Hamburger menu -->
+    <!-- <i class="fas fa-bars hamburger" onclick="toggleNav()"></i> -->
+  </div>
+</header>
+
+
+  <!-- LOGIN MODAL -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideLogin()">&times;</button>
+      <img src="images/cinema.png" alt="" height="150px">
+      <h1 class="login-heading">Welcome Back</h1>
+
+      <form>
+        <p><input type="text" id="loginEmail" placeholder="Email" /></p>
+        <p id="erremail" class="error"></p>
+
+        <p><input type="text" id="loginPass" placeholder="Password" /></p>
+        <p id="errpass" class="error"></p>
+
+        <input type="button" value="Login"  onclick=" loginvalid()"/>
+        <h2>Don't have an account? <a href="#" onclick="showSignup()">Sign-Up</a></h2>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGN-UP MODAL -->
+  <div class="signup-modal" id="signupModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideSignup()">&times;</button>
+      <img src="images/cinema.png" alt="" width="50px" height="50px">
+      <h1 class="login-heading">Create Account</h1>
+
+      <form>
+        <p> <input type="text" id="signupName" placeholder="name"></p>
+        <p id="errname" class="error"></p>
+
+        <p><input type="text" id="signupNumber" placeholder="Number"></p>
+        <p id="errnum" class="error"></p>
+
+        <p><input type="text" id="signupEmail" placeholder="Email"></p>
+        <p id="erremail2" class="error"></p>
+
+        <p><input type="text" id="signupPass" placeholder="Password"></p>
+        <p id="errpass2" class="error"></p>
+
+        <p><input type="text" id="signupCpass" placeholder="Confirm-Passward"></p>
+        <p id="errcpass" class="error"></p>
+
+        <input type="submit" value="Sign Up" onclick="return formvalid()" />
+        <h2>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></h2>
+      </form>
+    </div>
+  </div>
+
+
+
+<!-- Movie Boxes -->
+<section class="movies-section">
+  <h1>Coming Soon</h1>
+  <div class="movie-row">
+    <!-- Left -->
+    <div class="flydiv" 
+         data-title2="Barbie" 
+         data-rating2="8.5/10" 
+         data-date2="15 Aug 2025" 
+         data-poster2="images/m5.avif"
+         data-aos="fade-right">
+         <img src="images/m5.avif" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <!-- Center -->
+    <div class="flydiv" 
+         data-title2="Avatar 2" 
+         data-rating2="8.8/10" 
+         data-date2="1 Sep 2025" 
+         data-poster2="images/m7.avif"
+         data-aos="fade-up">
+          <img src="images/m7.avif" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <div class="flydiv" 
+         data-title2="Interstellar" 
+         data-rating2="9.5/10" 
+         data-date2="1 Oct 2025" 
+         data-poster2="images/m6.1.1.jpg"
+         data-aos="fade-up">
+          <img src="images/m6.1.1.jpg" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <!-- Right -->
+    <div class="flydiv" 
+         data-title2="Oppenheimer" 
+         data-rating2="9.0/10" 
+         data-date2="20 Aug 2025" 
+         data-poster2="images/6.0.jpg"
+         data-aos="fade-left">
+          <img src="images/6.0.jpg" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+  </div>
+
+  <!-- copy -->
+ <div class="movie-row" style="margin-top:50px;">
+    <div class="flydiv" 
+         data-title2="Inception" 
+         data-rating2="9.3/10" 
+         data-date2="22 Sep 2025" 
+         data-poster2="images/m11.jpg"
+         data-aos="fade-right">
+          <img src="images/m11.jpg" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <div class="flydiv" 
+         data-title2="Interstellar" 
+         data-rating2="9.5/10" 
+         data-date2="1 Oct 2025" 
+         data-poster2="images/m8.jpg"
+         data-aos="fade-up">
+          <img src="images/m8.jpg" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div class="flydiv" 
+         data-title2="Interstellar" 
+         data-rating2="9.5/10" 
+         data-date2="1 Oct 2025" 
+         data-poster2="images/m6.jpg"
+         data-aos="fade-up">
+          <img src="images/m6.jpg" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+
+    <div class="flydiv" 
+         data-title2="The Dark Knight" 
+         data-rating2="9.7/10" 
+         data-date2="15 Oct 2025" 
+         data-poster2="images/m3.webp"
+         data-aos="fade-left">
+          <img src="images/m3.webp" alt="Barbie" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+  </div>
+
+
+  
+
+
+
+
+</section>
+
+<!-- ✅ Popup -->
+<div class="popup2" id="popup2">
+  <span class="popup-close2" onclick="closePopup2()">&times;</span>
+  <img id="popupPoster2" src="" alt="Movie Poster">
+  <div class="popup-content2">
+    <h2 id="popupTitle2"></h2>
+    <p id="popupRating2"></p>
+    <p id="popupDate2"></p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button>Book Now</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ once:true, offset:100, duration:1000 });
+
+  // All flydivs
+  const boxes = document.querySelectorAll('.flydiv');
+  boxes.forEach(box => {
+    box.addEventListener('click', () => {
+      const title = box.getAttribute('data-title2');
+      const rating = box.getAttribute('data-rating2');
+      const date = box.getAttribute('data-date2');
+      const poster = box.getAttribute('data-poster2');
+
+      document.getElementById('popupTitle2').textContent = title;
+      document.getElementById('popupRating2').textContent = 'Rating: ' + rating;
+      document.getElementById('popupDate2').textContent = 'Release Date: ' + date;
+      document.getElementById('popupPoster2').src = poster;
+
+      document.getElementById('popup2').style.display = 'flex';
+    });
+  });
+
+  function closePopup2() {
+    document.getElementById('popup2').style.display = 'none';
+  }
+</script>
+<script src="script.js"></script>
+</body>
+</html>

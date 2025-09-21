@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking</title>
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('images/seat1.jpg') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-container {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px 30px;
+      border-radius: 10px;
+      color: #fff;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #e50914;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b00610;
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: #0b1e3d;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .screen {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .seats-container {
+      display: grid;
+      grid-template-columns: repeat(8, 40px);
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .seat {
+      width: 40px;
+      height: 40px;
+      background-color: #ccc;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .seat.reserved { background-color: #444; cursor: not-allowed; }
+    .seat.selected { background-color: #00f; }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      gap: 20px;
+    }
+    .legend div { display: flex; align-items: center; gap: 5px; }
+    .legend .box { width: 20px; height: 20px; border-radius: 3px; }
+
+    .popup button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00aaff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: red !important;
+      margin-left: 10px;
+    }
+   
+  </style>
+</head>
+<body>
+
+  <div class="form-container" >
+    <h2>🎬 Book Movie Ticket</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="movie">Select Movie</label>
+      <select id="movie" required>
+        <option value="">-- Select --</option>
+        <option value="avengers">Avengers</option>
+        <option value="barbie">Barbie</option>
+        <option value="oppenheimer">Oppenheimer</option>
+      </select>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Time</label>
+      <select id="time" required>
+        <option value="">-- Select --</option>
+        <option value="10:00 AM">10:00 AM</option>
+        <option value="1:00 PM">1:00 PM</option>
+        <option value="4:00 PM">4:00 PM</option>
+        <option value="7:00 PM">7:00 PM</option>
+      </select>
+
+      <label for="tickets">Number of Tickets</label>
+      <input type="number" id="tickets" min="1" max="10" required>
+
+      <button type="button" id="seatBtn">Select Seat</button> <br> <br>
+      <button type="submit" onclick="return book()">Book Now</button>
+    </form>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="seatPopup">
+    <div class="popup-content">
+      <div class="screen">🎥 Screen This Way</div>
+      <div class="seats-container" id="popupSeats"></div>
+
+      <div class="legend">
+        <div><div class="box" style="background:#ccc;"></div> Free</div>
+        <div><div class="box" style="background:#444;"></div> Reserved</div>
+        <div><div class="box" style="background:#00f;"></div> Selected</div>
+      </div>
+
+      <button onclick="confirmSeats()">Confirm</button>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+  
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="CRUD.JS"></script>
+
+</body>
+</html>

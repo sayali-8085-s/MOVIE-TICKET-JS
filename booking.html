@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Ticket Booking</title>
+   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+  <style>
+   body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("images/hh.jpeg") no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .form-container {
+      width: 320px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-right: 60px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+
+    .form-container label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .form-container input, 
+    .form-container select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .form-container button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #ffcc00;
+      color: black;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-container button:hover {
+      background: #ffaa00;
+    }
+  </style>
+<body>
+
+  <div class="form-container">
+    <h2>🎬 Book Movie Ticket</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="movie">Select Movie</label>
+      <select id="movie" required>
+        <option value="">-- Select --</option>
+        <option value="avengers">Avengers</option>
+        <option value="barbie">Barbie</option>
+        <option value="oppenheimer">Oppenheimer</option>
+      </select>
+
+      <label for="date">Date</label>
+      <input type="date" id="date" required>
+
+      <label for="time">Time</label>
+      <select id="time" required>
+        <option value="">-- Select --</option>
+        <option value="10:00 AM">10:00 AM</option>
+        <option value="1:00 PM">1:00 PM</option>
+        <option value="4:00 PM">4:00 PM</option>
+        <option value="7:00 PM">7:00 PM</option>
+      </select>
+
+      <label for="tickets">Number of Tickets</label>
+      <input type="number" id="tickets" min="1" max="10" required>
+
+      <button type="submit" onclick="return book1()">Book Now  </button>
+    </form>
+  </div>
+
+  
+<script src="CRUD.JS"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function book() {
+      alert("✅ Your ticket has been booked!");
+      return false; // prevent real submit
+    }
+  </script>
+</body>
+
+</html>

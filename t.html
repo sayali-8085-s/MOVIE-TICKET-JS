@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Table</title>
+  <style>
+    /* General Page Styling */
+    body {
+      background-color: #1e1e2f;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Table Container */
+    table {
+      width: 90%;
+      max-width: 1100px;
+      border-collapse: collapse;
+      background-color: #2a2a40;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Table Header */
+    thead {
+      background-color: #2f2f4f;
+    }
+
+    th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      color: #c5c5d6;
+    }
+
+    /* Table Body */
+    td {
+      padding: 14px 15px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hover effect */
+    tbody tr:hover {
+      background-color: #3b3b5c;
+      transition: background-color 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-delete {
+      background-color: #ff4d4f;
+      color: white;
+    }
+    .btn-delete:hover {
+      background-color: #ff6668;
+    }
+
+    .btn-edit {
+      background-color: #4cafef;
+      color: white;
+    }
+    .btn-edit:hover {
+      background-color: #6fc2ff;
+    }
+
+    /* Edit Form Styling */
+    #formshow {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: #2a2a40;
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    #formshow h2 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    #formshow input, 
+    #formshow select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background-color: #1e1e30;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    #formshow input:focus, 
+    #formshow select:focus {
+      outline: none;
+      border-color: #6fc2ff;
+    }
+
+    #formshow button {
+      background-color: #6fc2ff;
+      color: #fff;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #formshow button:hover {
+      background-color: #4cafef;
+    }
+  </style>
+</head>
+<body onload="fetchdata()">
+
+  <table id="hii">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Movie</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Ticket</th>
+        <th>Price</th>
+        <th>Delete</th>
+        <th>Edit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Rows will come from JS -->
+      <tr>
+        <td>Sayali</td>
+        <td>Inception</td>
+        <td>2025-08-20</td>
+        <td>7:30 PM</td>
+        <td>2</td>
+        <td>$20</td>
+        <td><button class="btn btn-delete">Delete</button></td>
+        <td><button class="btn btn-edit">Edit</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Edit Form Placeholder -->
+  <div id="formshow">
+    <h2>Edit Booking</h2>
+    <input type="text" placeholder="Name">
+    <input type="text" placeholder="Movie">
+    <input type="date">
+    <input type="time">
+    <input type="number" placeholder="Tickets">
+    <input type="text" placeholder="Price">
+    <button>Save</button>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Swiper 3D</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      height: 100vh;
+    }
+
+    /* Background section */
+    .hero {
+      background: url("images/seat1.jpg") no-repeat center center/cover;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; /* swiper top pe */
+      padding-top: 20px; /* yahan kam kiya for upper position */
+    }
+
+    /* Dark overlay */
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    /* Swiper styling */
+    .swiper {
+      width: 90%;
+      max-width: 800px;
+      padding-top: 20px; /* kam padding for more upper look */
+      padding-bottom: 50px;
+      z-index: 2; /* overlay ke upar */
+    }
+
+    .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 310px;
+      height: 370px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+
+
+    /* ... */
+
+    .movie-row {
+      display: flex;
+      gap: 20px;
+    }
+    .flydiv {
+      width: 200px;
+      height: 300px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+    <div class="banner">
+<header>
+  <div class="logo"><span>Show</span>Buddy</div>
+
+  <!-- Add id="navMenu" here -->
+  <nav id="navMenu">
+
+    <a href="index.html" class="active" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">Home</a>
+
+
+    <a href="new.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1800">Movies</a>
+
+    <a href="theater.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2100">Theaters</a>
+     
+    <a href="#" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2400">Releases</a>
+  </nav>
+
+  <div class="actions">
+    <i class="fas fa-search"></i>
+    <button class="login-btn" onclick="showLogin()">Login</button>
+    <!-- Hamburger menu -->
+    <i class="fas fa-bars hamburger" onclick="toggleNav()"></i>
+  </div>
+</header>
+
+<!-- ................................................................................. -->
+  <section class="hero">
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="images/m9.jpg" alt="Movie 1"></div>
+        <div class="swiper-slide"><img src="images/m11.jpg" alt="Movie 2"> </div>
+        <div class="swiper-slide"><img src="images/m4.jpg" alt="Movie 3"></div>
+        <div class="swiper-slide"><img src="images/m5.avif" alt="Movie 4"></div>
+        <div class="swiper-slide"><img src="images/m6.jpg" alt="Movie 5"></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+
+  <!-- sigin up login -->
+
+    <!-- LOGIN MODAL -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideLogin()">&times;</button>
+      <img src="images/cinema.png" alt="" height="150px">
+      <h1 class="login-heading">Welcome Back</h1>
+
+      <form>
+        <p><input type="text" id="loginEmail" placeholder="Email" /></p>
+        <p id="erremail" class="error"></p>
+
+        <p><input type="text" id="loginPass" placeholder="Password" /></p>
+        <p id="errpass" class="error"></p>
+
+        <input type="button" value="Login"  onclick=" loginvalid()"/>
+        <h2>Don't have an account? <a href="#" onclick="showSignup()">Sign-Up</a></h2>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGN-UP MODAL -->
+  <div class="signup-modal" id="signupModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideSignup()">&times;</button>
+      <img src="images/cinema.png" alt="" width="50px" height="50px">
+      <h1 class="login-heading">Create Account</h1>
+
+      <form>
+        <p> <input type="text" id="signupName" placeholder="name"></p>
+        <p id="errname" class="error"></p>
+
+        <p><input type="text" id="signupNumber" placeholder="Number"></p>
+        <p id="errnum" class="error"></p>
+
+        <p><input type="text" id="signupEmail" placeholder="Email"></p>
+        <p id="erremail2" class="error"></p>
+
+        <p><input type="text" id="signupPass" placeholder="Password"></p>
+        <p id="errpass2" class="error"></p>
+
+        <p><input type="text" id="signupCpass" placeholder="Confirm-Passward"></p>
+        <p id="errcpass" class="error"></p>
+
+        <input type="submit" value="Sign Up" onclick="return formvalid()" />
+        <h2>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></h2>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ................................. -->
+
+
+
+
+
+  <!-- Swiper JS -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      slidesPerView: "auto",
+      loop: true,
+      coverflowEffect: {
+        rotate: 0,
+        stretch: 0,
+        depth: 200,
+        modifier: 1,
+        slideShadows: true,
+      },
+      autoplay: {
+        delay: 2000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+    });
+  </script>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      duration: 1200,
+      offset: 100
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>

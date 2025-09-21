@@ -1,0 +1,876 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+body {
+  background: url() no-repeat center center/cover;
+  position: relative;
+}
+
+header {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #ff3c78;
+}
+
+nav {
+  padding: 8px 16px;
+  border-radius: 30px;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  font-size: 14px;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: white;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actions .login-btn {
+  background: #ff3c78;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.actions i {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  max-width: 500px;
+  text-align: right;
+}
+
+.hero-content img {
+  height: 30px;
+  margin-bottom: 10px;
+}
+
+.hero-content h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.tags {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 10px;
+}
+
+.description {
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.5;
+}
+
+/* -------------------- */
+/* 📱 MOBILE VIEW FIX */
+/* -------------------- */
+@media screen and (max-width: 768px) {
+  nav {
+    display: none;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.9);
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    z-index: 998;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav a {
+    padding: 12px 0;
+    font-size: 16px;
+  }
+
+  .hamburger {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+  }
+}
+
+/* -------------------- */
+/* 💻 DESKTOP VIEW FIX */
+/* -------------------- */
+@media screen and (min-width: 769px) {
+  nav {
+    display: flex !important;
+    position: static;
+    background: transparent;
+    flex-direction: row;
+  }
+
+  .hamburger {
+    display: none;
+  }
+}
+
+
+/* login css */
+    .login-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+     
+    /* Login box ko signup ke barabar banane ke liye */
+.login-box {
+  background: transparent;
+  border: 1px solid #8ab4f8;
+  padding: 15px; /* signup ke jaise kam padding */
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: white;
+  width: 280px; /* signup ke width ke barabar */
+  text-align: center;
+  position: relative;
+}
+
+/* Image center + size increase (common for both modals) */
+.login-box img {
+  display: block;
+  margin: 0 auto 10px;
+  width: 80px;  /* bada but signup ke barabar */
+  height: auto;
+}
+
+/* Input ka height chhota */
+.login-box input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 8px; /* signup ke barabar */
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+    
+
+    .login-box input:focus {
+      outline: none;
+      border-color: #8ab4f8;
+      background: rgba(0, 0, 139, 0.2);
+    }
+
+    .login-box input[type="submit"] {
+      background-color: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .login-box .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 18px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+.login-box h2 {
+  font-size: 14px;
+  color: #ff3c78;
+  margin-top: 20px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+
+
+
+/* Style the anchor inside h2 */
+.login-box h2 a {
+  color: #8ab4f8;
+  text-decoration: none;
+  font-weight: bold;
+  
+}
+
+.login-box h2 a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive styling */
+@media screen and (max-width: 768px) {
+  .login-box h2 {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .login-box h2 {
+    font-size: 14px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .login-box input {
+    font-size: 16px;
+  }
+}
+
+
+.signup-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Signup modal ko chhota karne ke liye */
+#signupModal .login-box {
+  width: 280px;           /* thoda patla */
+  padding: 15px;          /* andar ka padding kam */
+}
+
+#signupModal .login-box p {
+  margin: 4px 0;          /* fields ke beech ka gap kam */
+}
+
+#signupModal .login-box input {
+  padding: 6px 8px;       /* input ka height kam */
+  font-size: 13px;
+}
+
+
+
+#signupModal img {
+  display: block;       /* block banane se margin auto work karega */
+  margin: 0 auto 10px;  /* horizontally center + neeche gap */
+  width: 80px;          /* size increase */
+  height: auto;         /* width ke proportion me height adjust */
+}
+
+
+#signupModal h1 {
+  font-size: 20px;        /* heading chhoti */
+  margin-bottom: 10px;
+}
+
+#signupModal h2 {
+  font-size: 12px;        /* footer text chhota */
+  margin-top: 8px;
+}
+
+
+/* main */
+
+.movies-row {
+  display: flex;
+  justify-content: center; /* center horizontally */
+  flex-wrap: wrap;         /* wrap to next line if screen small */
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.movie-card {
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.movie-info {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.banner {
+  position: relative;
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4); /* Transparent background */
+  color: white;
+  z-index: 10;
+}
+
+header .logo span {
+  color:#ff3c78;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+header .actions i,
+header .actions button {
+  color: white;
+}
+
+
+/* swiper css copy */
+
+.swiper {
+      width: 100%;
+      height: 100vh;
+      overflow: hi;
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #444;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+
+    /*  */
+
+   
+
+    #slide1{
+      background-image: url(images/main.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    #slide2{
+      background-image: url(images/avatar1.webp);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+     #slide3{
+      background-image: url(images/frozen-poster-1.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+     #slide4{
+      background-image: url(images/reel10.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+     #slide5{
+      background-image: url(images/avatar.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+     #slide6{
+      background-image: url(images/brave.jpg);
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+/* home content */
+
+
+.movies-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.movie-card {
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.movie-info {
+  text-align: center;
+  margin-top: 8px;
+}
+
+
+.movie-content {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 500px;
+}
+
+.movie-content .tag {
+  padding: 5px 10px;
+  font-weight: bold;
+  background: rgba(255, 0, 0, 0.7);
+  border-radius: 5px;
+}
+
+.movie-content h1 {
+  font-size: 3rem;
+  margin: 10px 0;
+}
+
+.movie-content .info {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.movie-content .desc {
+  margin-top: 15px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+
+
+
+    
+   .book-btn {
+  display: inline-block; /* needed for <a> */
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: #ff3c78;
+  color: white;
+  border-radius: 8px;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+}
+
+.book-btn.animate-button {
+  animation: fadeDown 1s forwards;
+}
+  
+
+
+/* mainnn1........................ */
+
+
+
+
+/*  */
+.movies-section {
+  padding: 40px 20px 30px;
+ 
+}
+
+.movies-section h2 {
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+   margin-top: 20px; 
+}
+
+ .movies-section h2 {
+  color: black; /* ya dark background ho to black */
+  margin-bottom: 10px;
+  position: relative; /* overlap avoid */
+  z-index: 10;
+  height: 100px;
+  font-size: 30px;
+} 
+
+
+.movie-card {
+  display: flex;
+  flex-direction: column; /* 👈 Force vertical stacking */
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  width: 220px;
+  height: 350px;
+  /* border: 1px solid black; */
+}
+
+
+
+.movie-img {
+  height: 300px;
+  overflow: hidden;
+}
+
+.movie-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.movie-info {
+  padding: 10px;
+}
+
+.movie-info h3 {
+  font-size: 1rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #440;
+}
+
+.movie-info p {
+  font-size: 0.85rem;
+  color: gray;
+}
+
+
+
+
+
+/* ............................ */
+
+/* Popup Overlay */
+.popup {
+    display: none; /* MUST be none initially */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+
+/* Popup Box */
+.popup-content {
+    display: flex;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    width: 800px;
+    max-width: 90%;
+    gap: 20px; /* gap between left image and right content */
+}
+
+/* Left side - Poster */
+.popup-left {
+    flex: 1;
+    position: relative; /* for absolute rating */
+}
+
+.popup-left img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Rating over poster */
+.popup-rating {
+    position: absolute;
+    top: 15px;
+    right: 15px; /* top-right over poster */
+    background: rgba(255, 215, 0, 0.9);
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 16px;
+}
+
+/* Right side - Details */
+.popup-right {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Add bottom rating near button */
+.popup-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.popup-rating-bottom {
+    background: rgba(255, 215, 0, 0.9);
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 16px;
+}
+
+.popup-right h2 {
+    margin-bottom: 10px;
+}
+
+.popup-right p {
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.popup-right button {
+    padding: 10px;
+    background: crimson;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+
+
+.popup {
+    display: none;
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background:rgba(0,0,0,0.3);
+    border-radius: 15px;
+    width: 500px;
+    height: 200px;
+    max-width:90%;
+    display: flex;
+    overflow: hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    z-index:1000;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .popup {
+  display: none; /* force hidden */
+}
+
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    cursor: pointer;
+  }
+/* footer */
+
+
+.footer {
+  background: #111;
+  color: #eee;
+  padding: 40px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact {
+  flex: 1;
+  margin: 20px;
+  min-width: 250px;
+}
+
+.footer h3, .footer h4 {
+  color: #ff3c78; /* your theme color */
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin: 10px 0;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #eee;
+  transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color:#ff3c78;
+}
+
+.footer-contact p {
+  margin: 5px 0;
+}
+
+.social-icons a {
+  color: #eee;
+  margin-right: 15px;
+  font-size: 18px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ff3c78;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid #333;
+  font-size: 14px;
+  color: #aaa;
+}
+
+
+
+
+
+  
+
+#div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #111;
+    }
+
+    .movie-row {
+      display: flex;
+      gap: 30px;
+    }
+
+    .flydiv {
+      width: 250px;
+      height: 350px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+
+    

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShowBuddy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- swiep -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+<!-- aos -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+  <link rel="stylesheet" href="index.css">
+  
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+  <div class="banner">
+<header>
+  <div class="logo"><span>Show</span>Buddy</div>
+
+  <!-- Add id="navMenu" here -->
+  <nav id="navMenu">
+
+    <a href="#" class="active" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">Home</a>
+
+
+    <a href="#" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1800">Movies</a>
+
+    <a href="theater.html" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2100">Theaters</a>
+     
+    <a href="#" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="2400">Releases</a>
+  </nav>
+
+  <div class="actions">
+    <i class="fas fa-search"></i>
+    <button class="login-btn" onclick="showLogin()">Login</button>
+    <!-- Hamburger menu -->
+    <!-- <i class="fas fa-bars hamburger" onclick="toggleNav()"></i> -->
+  </div>
+</header>
+
+
+  <!-- LOGIN MODAL -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideLogin()">&times;</button>
+      <img src="images/cinema.png" alt="" height="150px">
+      <h1 class="login-heading">Welcome Back</h1>
+
+      <form>
+        <p><input type="text" id="loginEmail" placeholder="Email" /></p>
+        <p id="erremail" class="error"></p>
+
+        <p><input type="text" id="loginPass" placeholder="Password" /></p>
+        <p id="errpass" class="error"></p>
+
+        <input type="button" value="Login"  onclick=" loginvalid()"/>
+        <h2>Don't have an account? <a href="#" onclick="showSignup()">Sign-Up</a></h2>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGN-UP MODAL -->
+  <div class="signup-modal" id="signupModal">
+    <div class="login-box">
+      <button class="close-btn" onclick="hideSignup()">&times;</button>
+      <img src="images/cinema.png" alt="" width="50px" height="50px">
+      <h1 class="login-heading">Create Account</h1>
+
+      <form>
+        <p> <input type="text" id="signupName" placeholder="name"></p>
+        <p id="errname" class="error"></p>
+
+        <p><input type="text" id="signupNumber" placeholder="Number"></p>
+        <p id="errnum" class="error"></p>
+
+        <p><input type="text" id="signupEmail" placeholder="Email"></p>
+        <p id="erremail2" class="error"></p>
+
+        <p><input type="text" id="signupPass" placeholder="Password"></p>
+        <p id="errpass2" class="error"></p>
+
+        <p><input type="text" id="signupCpass" placeholder="Confirm-Passward"></p>
+        <p id="errcpass" class="error"></p>
+
+        <input type="submit" value="Sign Up" onclick="return formvalid()" />
+        <h2>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></h2>
+      </form>
+    </div>
+  </div>
+<!-- home  -->
+
+
+ 
+ <div class="swiper mySwiper1">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide" id="slide1">
+  <div class="movie-content" data-aos="fade-up" data-aos-duration="3000">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1>Guardians of the Galaxy</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels 
+    </p>
+        <a href="book.html" class="book-btn" > Book </a>
+  </div>
+</div>
+
+
+
+      <div class="swiper-slide" id="slide2"><div  data-aos="fade-up"
+     data-aos-duration="3000" class="movie-content">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1>AVATAR</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels and
+    </p>
+     <a href="book.html" class="book-btn" > Book </a>
+      
+  </div></div>
+
+
+      <div class="swiper-slide" id="slide3"><div  data-aos="fade-up"
+     data-aos-duration="3000" class="movie-content">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1> FROZEN</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels 
+      
+    </p>
+     <a href="book.html" class="book-btn" > Book </a>
+      
+  </div></div>
+
+
+      <div class="swiper-slide" id="slide4"><div  data-aos="fade-up"
+     data-aos-duration="3000" class="movie-content">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1>Guardians of the Galaxy</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels 
+      
+    </p>
+     <a href="book.html" class="book-btn" > Book </a>
+      
+  </div></div>
+
+
+      <div class="swiper-slide" id="slide5"><div  data-aos="fade-up"
+     data-aos-duration="3000" class="movie-content">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1>Guardians of the Galaxy</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels 
+     .
+    </p>
+  </div></div>
+
+
+      <div class="swiper-slide" id="slide6"><div  data-aos="fade-up"
+     data-aos-duration="3000" class="movie-content">
+    <span class="tag">MARVEL STUDIOS</span>
+    <h1>Guardians of the Galaxy</h1>
+    <p class="info">Action | Adventure | Sci-Fi | 2018 | 2h 3m</p>
+    <p class="desc">
+      In a post-apocalyptic world where cities ride on wheels 
+    
+    </p>
+  </div></div>
+     
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+
+  <!-- main1 -->
+<section class="movies-section">
+  <h2>Now Showing</h2>
+  <div class="swiper2 movieSwiper">
+    <div class="swiper-wrapper">
+      
+      <div class="swiper-slide movie-card"
+     onclick="openPopup1('GALAXY', 'UA16+ | Hindi and 1 more' ,'2025','images' ,'4.5')">
+    <div class="movie-img">
+        <img src="images/m1.jpeg" alt="War 2">
+    </div>
+    <div class="movie-info">
+       <h3> GALAXY </h3>
+        <p>UA16+ | Hindi and 1 more</p>
+         
+    </div>
+</div>
+
+      <!-- <div class="swiper-slide movie-card"  onclick="openPopup200('STAR WAR 2', 'UA16+ | Hindi and 1 more','2024' ,'images' ,'3.5')">
+        <div class="movie-img">
+          <img src="images/m2.png" alt="Mahavatar Narsimha">
+        </div>
+        <div class="movie-info">
+          <h3>STAR WAR</h3>
+          <p>UA13+ | Hindi</p>
+        </div>
+      </div> -->
+
+      <div class="swiper-slide movie-card" onclick="openPopup3('The Hallow', 'UA16+ | Hindi and 1 more', 'images')">
+        <div class="movie-img">
+          <img src="images/m3.webp" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>The Hallow</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card" onclick="openPopup4('Wish', 'UA16+ | Hindi and 1 more', 'images')">
+        <div class="movie-img">
+          <img src="images/m4.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Wish</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+       <div class="swiper-slide movie-card" onclick="openPopup5('Coming', 'UA16+ | Hindi and 1 more', 'images')">
+        <div class="movie-img">
+          <img src="images/m5.avif" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Coolie The Powerhouse</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card" onclick="openPopup60('SECRET OF WINGS', 'UA16+ | Hindi and 1 more', 'images')">
+        <div class="movie-img">
+          <img src="images/6.0.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>SECRET OF WINGS</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+       <div class="swiper-slide movie-card" onclick="openPopup61('MARIO bros', 'UA16+ | Hindi and 1 more', 'images')">
+        <div class="movie-img">
+          <img src="images/m6.1.1.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>MARIO BROS</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+
+
+
+ <!-- main1   coppyyyy-->
+<section class="movies-section">
+  <div class="swiper2 movieSwiper">
+    <div class="swiper-wrapper">
+      
+      <div class="swiper-slide movie-card"
+     onclick="openPopup6('SuperMan', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+    <div class="movie-img">
+        <img src="images/m6.jpg" alt="War 2">
+    </div>
+    <div class="movie-info">
+        <h3>uperMan</h3>
+        <p>UA16+ | Hindi and 1 more</p>
+    </div>
+</div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup7('Thrle', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m7.avif" alt="Mahavatar Narsimha" >
+        </div>
+        <div class="movie-info">
+          <h3>Thrle</h3>
+          <p>UA13+ | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup8('Thor', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m8.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Thor</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup9('Tron', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m9.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Tron</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+       <div class="swiper-slide movie-card"  onclick="openPopup10('Spiders3D', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m10.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Spiders3D</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup11('Aliens', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m11.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Aliens</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup12('Wood', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/12.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Wood</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+
+    </div>
+ 
+</section>
+
+<!-- Movie Modals -->
+
+
+<!-- Popup -->
+<!-- Popup -->
+<div id="moviePopup" class="popup">
+    <div class="popup-content">
+        <!-- Left side -->
+        <div class="popup-left">
+            <img id="popupImage" src="" alt="Movie Poster">
+            <!-- Rating inside the poster -->
+            <div class="popup-rating"></div>
+        </div>
+
+        <!-- Right side -->
+        <div class="popup-right">
+            <h2 id="popupTitle"></h2>
+            <p id="popupDescription"></p>
+            <h3 id="year"></h3>
+            <a href="book.html" ><button>Book Now</button></a>
+        </div>
+    </div>
+</div>
+
+
+<!-- ,.......................................main2................................ -->
+ <section class="movies-section">
+<div class="swiper2 movieSwiper">
+    <div class="swiper-wrapper">
+      
+     
+
+     <div class="movie-card"
+     onclick="openPopup1('GALAXY', 'UA16+ | Hindi and 1 more' ,'2025','images' ,'4.5')">
+      <div class="movie-img">
+          <img src="images/m1.jpeg" alt="War 2">
+      </div>
+      <div class="movie-info">
+         <h3>GALAXY</h3>
+         <p>UA16+ | Hindi and 1 more</p>
+      </div>
+    </div>
+
+
+      <div class="swiper-slide movie-card"  onclick="openPopup8('Thor', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m8.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Thor</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup9('Tron', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m9.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Tron</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+       <div class="swiper-slide movie-card"  onclick="openPopup10('Spiders3D', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/m10.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Spiders3D</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+       <div class="swiper-slide movie-card"  onclick="openPopup12('Wood', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/12.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Wood</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+      <div class="swiper-slide movie-card"  onclick="openPopup12('Wood', 'UA16+ | Hindi and 1 more', 'images/aven1.jpg')">
+        <div class="movie-img">
+          <img src="images/12.jpg" alt="Coolie The Powerhouse">
+        </div>
+        <div class="movie-info">
+          <h3>Wood</h3>
+          <p>A | Hindi</p>
+        </div>
+      </div>
+
+
+    </div>
+ 
+</section>
+  
+<!-- ................................................................... -->
+
+
+
+
+<!-- footer -->
+
+
+<!-- ================= Footer ================= -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Left Section -->
+    <div class="footer-about">
+      <h3>🎬 MovieBook</h3>
+      <p>Your ultimate destination to book movie tickets online.  
+      Fast • Easy • Secure</p>
+    </div>
+
+    <!-- Middle Section -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Now Showing</a></li>
+        <li><a href="#">Upcoming Movies</a></li>
+        <li><a href="#">Offers</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Right Section -->
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p>Email: support@moviebook.com</p>
+      <p>Phone: +91 98765 43210</p>
+
+      <!-- Social Icons -->
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <p>© 2025 MovieBook. All Rights Reserved.</p>
+  </div>
+</footer>
+
+
+
+
+
+
+  <script src="script.js">
+   
+  </script>
+  <!-- swiper -->
+   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+   
+
+    <!-- sweet alert -->
+     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<!-- aos -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    AOS.init({
+      duration: 1000,
+      once: true
+    });
+  });
+</script>
+
+
+  <script src="library.js"></script>
+   <script src="script.js"></script>
+</body>
+</html>
